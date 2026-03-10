@@ -67,6 +67,11 @@ public final class ClaimConfig extends GlobalConfiguration {
     private boolean allowUsersToConfigureEmailPreferences;
 
     /**
+     * Auto-run claim setup on all builds without job changes
+     */
+    private boolean globalAutoClaim;
+
+    /**
      * Groovy script to be run when a claim is changed.
      */
     @Deprecated
@@ -95,6 +100,7 @@ public final class ClaimConfig extends GlobalConfiguration {
         sortUsersByFullName = formData.getBoolean("sortUsersByFullName");
         emailDisplayedForAssigneesList = formData.getBoolean("emailDisplayedForAssigneesList");
         allowUsersToConfigureEmailPreferences = formData.getBoolean("allowUsersToConfigureEmailPreferences");
+        globalAutoClaim = formData.getBoolean("globalAutoClaim");
         setGroovyTrigger(req.bindJSON(SecureGroovyScript.class, formData.getJSONObject("groovyTrigger")));
         save();
         return super.configure(req, formData);
@@ -212,6 +218,24 @@ public final class ClaimConfig extends GlobalConfiguration {
 
     public void setAllowUsersToConfigureEmailPreferences(boolean allowUsersToConfigureEmailPreferences) {
         this.allowUsersToConfigureEmailPreferences = allowUsersToConfigureEmailPreferences;
+    }
+
+    /**
+     * Returns true if all jobs should be setup for claims automatically, false otherwise.
+     *
+     * @return true to set all jobs automatically for claims, else false.
+     */
+    public boolean isGlobalAutoClaim() {
+        return globalAutoClaim;
+    }
+
+    /**
+     * Sets the default claims setup for all jobs.
+     *
+     * @param globalAutoClaim the default auto-setup claims global value.
+     */
+    public void setGlobalAutoClaim(boolean globalAutoClaim) {
+        this.globalAutoClaim = globalAutoClaim;
     }
 
     @NonNull
